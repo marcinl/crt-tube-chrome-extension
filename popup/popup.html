@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>RetroTube CRT</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="crt-shell">
+    <header class="header">
+      <div class="brand">
+        <span class="led" id="powerLed"></span>
+        <div>
+          <div class="title">RETROTUBE CRT</div>
+          <div class="subtitle" id="tabScopeLabel">TAB MODE &bull; STANDBY</div>
+        </div>
+      </div>
+      <button id="powerBtn" class="power-btn" type="button">OFF</button>
+    </header>
+
+    <div id="restrictedBanner" class="banner hidden">
+      Chrome blocks extensions on internal browser pages (chrome:// or Web Store). Open a regular website tab to activate.
+    </div>
+
+    <section class="panel">
+      <div class="panel-title">VISUAL TEMPLATES</div>
+      <div id="presetList" class="preset-list"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">DISPLAY &amp; GEOMETRY</div>
+      <div class="toggle-grid">
+        <label class="toggle-row">
+          <input type="checkbox" id="optSquareCorners" />
+          <span>Square Corners &amp; Retro UI</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optPixelFonts" />
+          <span>Pixelated Fonts</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optDitherImages" />
+          <span>Dither &amp; Quantize Images</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optCurvedBezel" />
+          <span>Curved CRT Bezel</span>
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">TUBE CALIBRATION</div>
+      <div class="sliders">
+        <label class="slider-row">
+          <div class="slider-head">
+            <span>Pixelation Scale</span>
+            <span id="valPixel" class="val">2x</span>
+          </div>
+          <input type="range" id="ctlPixel" min="1" max="4" step="1" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-head">
+            <span>Scanlines</span>
+            <span id="valScan" class="val">38%</span>
+          </div>
+          <input type="range" id="ctlScan" min="0" max="80" step="2" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-head">
+            <span>Dithering</span>
+            <span id="valDither" class="val">20%</span>
+          </div>
+          <input type="range" id="ctlDither" min="0" max="100" step="5" />
+        </label>
+
+        <label class="slider-row">
+          <div class="slider-head">
+            <span>Phosphor Glow</span>
+            <span id="valGlow" class="val">45%</span>
+          </div>
+          <input type="range" id="ctlGlow" min="0" max="100" step="5" />
+        </label>
+      </div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-title">MOTION &amp; EXTRAS (OPTIONAL)</div>
+      <div class="toggle-grid">
+        <label class="toggle-row">
+          <input type="checkbox" id="optPowerOnAnim" />
+          <span>CRT Power-On Beam Animation</span>
+        </label>
+        <label class="toggle-row">
+          <input type="checkbox" id="optMotionFlicker" />
+          <span>Subtle Flicker &amp; VHS Tracking</span>
+        </label>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <button id="resetBtn" class="action-btn" type="button">Reset Preset</button>
+      <button id="saveDefaultBtn" class="action-btn primary" type="button">Save as Default</button>
+    </footer>
+    <div id="statusToast" class="toast"></div>
+  </div>
+
+  <script src="../content/crt-presets.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

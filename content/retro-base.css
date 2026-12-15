@@ -1,0 +1,326 @@
+/* RetroTube CRT Extension — Scoped strictly under html.crt-active */
+
+html.crt-active {
+  --crt-font-body: 'RetroSilkscreen', monospace;
+  --crt-font-heading: 'RetroSilkscreen', monospace;
+  --crt-glow-px: 4px;
+  --crt-scanline-alpha: 0.35;
+  --crt-grille-alpha: 0.14;
+  --crt-media-filter: none;
+  --crt-pixel-scale: 2;
+}
+
+/* Pixel Font Replacement (preserves SVG & icon fonts) */
+html.crt-active.crt-pixel-fonts body,
+html.crt-active.crt-pixel-fonts p,
+html.crt-active.crt-pixel-fonts span:not([class*="icon"]):not([class*="fa-"]):not(.material-icons):not(.material-symbols-outlined),
+html.crt-active.crt-pixel-fonts a,
+html.crt-active.crt-pixel-fonts li,
+html.crt-active.crt-pixel-fonts td,
+html.crt-active.crt-pixel-fonts th,
+html.crt-active.crt-pixel-fonts label,
+html.crt-active.crt-pixel-fonts input,
+html.crt-active.crt-pixel-fonts textarea,
+html.crt-active.crt-pixel-fonts select,
+html.crt-active.crt-pixel-fonts button,
+html.crt-active.crt-pixel-fonts div {
+  font-family: var(--crt-font-body) !important;
+  -webkit-font-smoothing: none !important;
+  -moz-osx-font-smoothing: grayscale !important;
+  font-smooth: never !important;
+  letter-spacing: 0.02em;
+}
+
+html.crt-active.crt-pixel-fonts h1,
+html.crt-active.crt-pixel-fonts h2,
+html.crt-active.crt-pixel-fonts h3,
+html.crt-active.crt-pixel-fonts h4,
+html.crt-active.crt-pixel-fonts h5,
+html.crt-active.crt-pixel-fonts h6 {
+  font-family: var(--crt-font-heading) !important;
+  -webkit-font-smoothing: none !important;
+  font-smooth: never !important;
+  letter-spacing: 0.03em;
+}
+
+html.crt-active.crt-pixel-fonts code,
+html.crt-active.crt-pixel-fonts pre,
+html.crt-active.crt-pixel-fonts kbd {
+  font-family: 'RetroVT323', monospace !important;
+  font-size: 1.12em;
+}
+
+/* Square Corners & Retro UI Geometry (Default ON, configurable) */
+html.crt-active.crt-square-corners *:not([data-crt-ui]) {
+  border-radius: 0 !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+html.crt-active.crt-square-corners button:not([data-crt-ui]),
+html.crt-active.crt-square-corners [role="button"]:not([data-crt-ui]),
+html.crt-active.crt-square-corners input:not([type="checkbox"]):not([type="radio"]):not([data-crt-ui]),
+html.crt-active.crt-square-corners select:not([data-crt-ui]),
+html.crt-active.crt-square-corners textarea:not([data-crt-ui]) {
+  box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.22), inset -2px -2px 0 rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Retro Scrollbar */
+html.crt-active.crt-square-corners ::-webkit-scrollbar {
+  width: 14px;
+  height: 14px;
+}
+html.crt-active.crt-square-corners ::-webkit-scrollbar-track {
+  background: #111111;
+  border-left: 2px solid #333333;
+}
+html.crt-active.crt-square-corners ::-webkit-scrollbar-thumb {
+  background: #555555;
+  border: 2px solid #222222;
+}
+
+/* Media Pixelation & Filter Hook */
+html.crt-active img:not([data-crt-ui]),
+html.crt-active video:not([data-crt-ui]),
+html.crt-active canvas:not([data-crt-ui]) {
+  image-rendering: pixelated !important;
+  image-rendering: crisp-edges !important;
+}
+
+html.crt-active img:not([data-crt-ui]):not([data-crt-dithered="1"]),
+html.crt-active video:not([data-crt-ui]) {
+  filter: var(--crt-media-filter, none) !important;
+}
+
+/* Color CRT Modes (Trinitron / VHS) */
+html.crt-active.crt-mode-trinitron body,
+html.crt-active.crt-mode-vhs body {
+  text-shadow:
+    -0.7px 0 rgba(255, 50, 50, 0.28),
+    0.7px 0 rgba(50, 190, 255, 0.28),
+    0 0 var(--crt-glow-px) rgba(255, 255, 255, 0.16);
+}
+
+/* Monochrome Green Phosphor (IBM P39) */
+html.crt-active.crt-mode-green,
+html.crt-active.crt-mode-green body {
+  background-color: #041007 !important;
+  color: #33ff66 !important;
+}
+
+html.crt-active.crt-mode-green *:not(img):not(video):not(canvas):not(svg):not(path):not([data-crt-ui]) {
+  color: #33ff66 !important;
+  border-color: rgba(51, 255, 102, 0.45) !important;
+  text-shadow: 0 0 var(--crt-glow-px) rgba(51, 255, 102, 0.55) !important;
+}
+
+html.crt-active.crt-mode-green main:not([data-crt-ui]),
+html.crt-active.crt-mode-green section:not([data-crt-ui]),
+html.crt-active.crt-mode-green article:not([data-crt-ui]),
+html.crt-active.crt-mode-green aside:not([data-crt-ui]),
+html.crt-active.crt-mode-green header:not([data-crt-ui]),
+html.crt-active.crt-mode-green nav:not([data-crt-ui]),
+html.crt-active.crt-mode-green footer:not([data-crt-ui]),
+html.crt-active.crt-mode-green div:not([data-crt-ui]):not([style*="background-image"]) {
+  background-color: rgba(5, 22, 10, 0.92) !important;
+  background-image: none !important;
+}
+
+html.crt-active.crt-mode-green input:not([data-crt-ui]),
+html.crt-active.crt-mode-green textarea:not([data-crt-ui]),
+html.crt-active.crt-mode-green select:not([data-crt-ui]),
+html.crt-active.crt-mode-green button:not([data-crt-ui]),
+html.crt-active.crt-mode-green [role="button"]:not([data-crt-ui]) {
+  background-color: #0a2912 !important;
+  color: #6eff94 !important;
+  border: 1px solid #33ff66 !important;
+}
+
+html.crt-active.crt-mode-green a:not([data-crt-ui]) {
+  color: #8affaa !important;
+  text-decoration-color: #33ff66 !important;
+}
+
+html.crt-active.crt-mode-green svg:not([data-crt-ui]) {
+  color: #33ff66 !important;
+}
+
+/* Monochrome Amber Phosphor (P3) */
+html.crt-active.crt-mode-amber,
+html.crt-active.crt-mode-amber body {
+  background-color: #120802 !important;
+  color: #ffb000 !important;
+}
+
+html.crt-active.crt-mode-amber *:not(img):not(video):not(canvas):not(svg):not(path):not([data-crt-ui]) {
+  color: #ffb000 !important;
+  border-color: rgba(255, 176, 0, 0.45) !important;
+  text-shadow: 0 0 var(--crt-glow-px) rgba(255, 176, 0, 0.5) !important;
+}
+
+html.crt-active.crt-mode-amber main:not([data-crt-ui]),
+html.crt-active.crt-mode-amber section:not([data-crt-ui]),
+html.crt-active.crt-mode-amber article:not([data-crt-ui]),
+html.crt-active.crt-mode-amber aside:not([data-crt-ui]),
+html.crt-active.crt-mode-amber header:not([data-crt-ui]),
+html.crt-active.crt-mode-amber nav:not([data-crt-ui]),
+html.crt-active.crt-mode-amber footer:not([data-crt-ui]),
+html.crt-active.crt-mode-amber div:not([data-crt-ui]):not([style*="background-image"]) {
+  background-color: rgba(22, 11, 3, 0.92) !important;
+  background-image: none !important;
+}
+
+html.crt-active.crt-mode-amber input:not([data-crt-ui]),
+html.crt-active.crt-mode-amber textarea:not([data-crt-ui]),
+html.crt-active.crt-mode-amber select:not([data-crt-ui]),
+html.crt-active.crt-mode-amber button:not([data-crt-ui]),
+html.crt-active.crt-mode-amber [role="button"]:not([data-crt-ui]) {
+  background-color: #2b1504 !important;
+  color: #ffd166 !important;
+  border: 1px solid #ffb000 !important;
+}
+
+html.crt-active.crt-mode-amber a:not([data-crt-ui]) {
+  color: #ffd57e !important;
+}
+
+html.crt-active.crt-mode-amber svg:not([data-crt-ui]) {
+  color: #ffb000 !important;
+}
+
+/* 16-Color EGA Mode */
+html.crt-active.crt-mode-ega body {
+  text-shadow: none !important;
+}
+
+html.crt-active.crt-mode-ega a:not([data-crt-ui]) {
+  text-decoration: underline !important;
+}
+
+html.crt-active.crt-mode-ega ::selection {
+  background: #00aaaa !important;
+  color: #ffffff !important;
+}
+
+/* CRT Overlay Elements (Non-interactive) */
+#__crt-tube-overlay__ {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2147483646;
+  overflow: hidden;
+}
+
+#__crt-scanlines__ {
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, var(--crt-scanline-alpha)) 2px,
+    rgba(0, 0, 0, var(--crt-scanline-alpha)) 3px
+  );
+}
+
+#__crt-grille__ {
+  position: absolute;
+  inset: 0;
+  opacity: var(--crt-grille-alpha);
+  background: repeating-linear-gradient(
+    to right,
+    rgba(255, 0, 0, 0.35) 0px,
+    rgba(255, 0, 0, 0.35) 1px,
+    rgba(0, 255, 0, 0.35) 1px,
+    rgba(0, 255, 0, 0.35) 2px,
+    rgba(0, 110, 255, 0.35) 2px,
+    rgba(0, 110, 255, 0.35) 3px
+  );
+}
+
+#__crt-vignette__ {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 62%,
+    rgba(0, 0, 0, 0.42) 90%,
+    rgba(0, 0, 0, 0.78) 100%
+  );
+}
+
+/* Optional Curved Monitor Bezel */
+html.crt-active.crt-curved-bezel #__crt-bezel__ {
+  position: absolute;
+  inset: 0;
+  border-radius: 34px / 26px;
+  box-shadow:
+    inset 0 0 0 10px #09090b,
+    inset 0 0 38px 14px rgba(0, 0, 0, 0.85),
+    0 0 0 40px #050506;
+  background: radial-gradient(
+    circle at 18% 14%,
+    rgba(255, 255, 255, 0.06) 0%,
+    rgba(255, 255, 255, 0) 32%
+  );
+}
+
+/* Optional Motion Extras (Disabled by default) */
+@keyframes crtPowerOn {
+  0% {
+    transform: scaleY(0.015) scaleX(0.15);
+    filter: brightness(4);
+    opacity: 0.9;
+  }
+  55% {
+    transform: scaleY(0.025) scaleX(1.0);
+    filter: brightness(2.4);
+  }
+  100% {
+    transform: scaleY(1) scaleX(1);
+    filter: brightness(1);
+  }
+}
+
+html.crt-active.crt-power-anim body {
+  animation: crtPowerOn 380ms cubic-bezier(0.22, 1, 0.36, 1) 1;
+  transform-origin: center center;
+}
+
+@keyframes crtSubtleFlicker {
+  0%, 100% { opacity: 1; }
+  48% { opacity: 0.985; }
+  50% { opacity: 0.955; }
+  52% { opacity: 0.99; }
+}
+
+@keyframes vhsTrackingBand {
+  0% { transform: translateY(-10vh); opacity: 0; }
+  10% { opacity: 0.22; }
+  90% { opacity: 0.22; }
+  100% { transform: translateY(105vh); opacity: 0; }
+}
+
+html.crt-active.crt-motion-flicker #__crt-scanlines__ {
+  animation: crtSubtleFlicker 4.5s infinite;
+}
+
+#__crt-vhs-band__ {
+  display: none;
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 24px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.14) 45%,
+    rgba(255, 0, 128, 0.12) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+}
+
+html.crt-active.crt-motion-flicker.crt-mode-vhs #__crt-vhs-band__ {
+  display: block;
+  animation: vhsTrackingBand 7s linear infinite;
+}
