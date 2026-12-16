@@ -50,6 +50,19 @@
           </feComponentTransfer>
         </filter>
 
+        <filter id="crt-filter-mono" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="
+            0.299 0.587 0.114 0 0
+            0.299 0.587 0.114 0 0
+            0.299 0.587 0.114 0 0
+            0     0     0     1 0"/>
+          <feComponentTransfer>
+            <feFuncR type="discrete" tableValues="0.03 0.25 0.50 0.75 0.94"/>
+            <feFuncG type="discrete" tableValues="0.03 0.25 0.50 0.75 0.94"/>
+            <feFuncB type="discrete" tableValues="0.03 0.25 0.50 0.75 0.94"/>
+          </feComponentTransfer>
+        </filter>
+
         <filter id="crt-filter-ega" color-interpolation-filters="sRGB">
           <feComponentTransfer>
             <feFuncR type="discrete" tableValues="0 0.33 0.67 1"/>
@@ -100,7 +113,10 @@
   }
 
   function updateOverlay(config, preset) {
-    const overlay = ensureOverlay();
+    // Sub-frames only need the CSS variables and SVG filters; the top frame's overlay already covers them.
+    const isTop = window === window.top;
+    const overlay = isTop ? ensureOverlay() : null;
+    if (!isTop) ensureSvgFilters();
     const grille = document.getElementById("__crt-grille__");
     const rootStyle = document.documentElement.style;
 
@@ -109,11 +125,11 @@
 
     if (preset.grilleType === "aperture") {
       rootStyle.setProperty("--crt-grille-alpha", "0.15");
-      grille.style.display = "block";
+      if (grille) grille.style.display = "block";
     } else if (preset.grilleType === "shadow") {
       rootStyle.setProperty("--crt-grille-alpha", "0.10");
-      grille.style.display = "block";
-    } else {
+      if (grille) grille.style.display = "block";
+    } else if (grille) {
       grille.style.display = "none";
     }
 
@@ -123,7 +139,7 @@
       rootStyle.setProperty("--crt-media-filter", "none");
     }
 
-    overlay.style.display = "block";
+    if (overlay) overlay.style.display = "block";
   }
 
   root.__CRT_OVERLAY__ = {

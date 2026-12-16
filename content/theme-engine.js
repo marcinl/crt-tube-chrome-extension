@@ -9,6 +9,7 @@
     "crt-mode-trinitron",
     "crt-mode-green",
     "crt-mode-amber",
+    "crt-mode-mono",
     "crt-mode-ega",
     "crt-mode-vhs"
   ];
@@ -40,6 +41,13 @@
         font-family: 'RetroPressStart';
         src: url('${chrome.runtime.getURL("assets/fonts/PressStart2P-Regular.ttf")}') format('truetype');
         font-display: swap;
+      }
+      /* Press Start 2P glyphs are ~1em wide, so wide-column pages overflow at their native heading sizes. size-adjust shrinks the glyphs without changing the page's font-size or line-height. */
+      @font-face {
+        font-family: 'RetroPressStartCompact';
+        src: url('${chrome.runtime.getURL("assets/fonts/PressStart2P-Regular.ttf")}') format('truetype');
+        font-display: swap;
+        size-adjust: 70%;
       }
     `;
     (document.head || document.documentElement).appendChild(style);
