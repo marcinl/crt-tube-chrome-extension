@@ -137,12 +137,20 @@ html.crt-active.crt-mode-green [role="button"]:not([data-crt-ui]) {
 }
 
 html.crt-active.crt-mode-green a:not([data-crt-ui]) {
+  background-color: rgba(5, 22, 10, 0.92) !important; /* keeps link banners legible; background-image is left alone so logo links survive */
   color: #8affaa !important;
   text-decoration-color: #33ff66 !important;
 }
 
 html.crt-active.crt-mode-green svg:not([data-crt-ui]) {
   color: #33ff66 !important;
+}
+
+/* Site accent colours (SVG fills, pseudo-element underlines/dots) bypass the rules above, so map them onto the green palette per element. A filter on html/body would break position:fixed. */
+html.crt-active.crt-mode-green svg:not([data-crt-ui]),
+html.crt-active.crt-mode-green *:not([data-crt-ui])::before,
+html.crt-active.crt-mode-green *:not([data-crt-ui])::after {
+  filter: url(#crt-filter-green);
 }
 
 /* Monochrome Amber Phosphor (P3) */
@@ -181,11 +189,71 @@ html.crt-active.crt-mode-amber [role="button"]:not([data-crt-ui]) {
 }
 
 html.crt-active.crt-mode-amber a:not([data-crt-ui]) {
+  background-color: rgba(22, 11, 3, 0.92) !important; /* keeps link banners legible; background-image is left alone so logo links survive */
   color: #ffd57e !important;
 }
 
 html.crt-active.crt-mode-amber svg:not([data-crt-ui]) {
   color: #ffb000 !important;
+}
+
+/* Site accent colours (SVG fills, pseudo-element underlines/dots) bypass the rules above, so map them onto the amber palette per element. A filter on html/body would break position:fixed. */
+html.crt-active.crt-mode-amber svg:not([data-crt-ui]),
+html.crt-active.crt-mode-amber *:not([data-crt-ui])::before,
+html.crt-active.crt-mode-amber *:not([data-crt-ui])::after {
+  filter: url(#crt-filter-amber);
+}
+
+/* Monochrome White Phosphor (P4 B&W) */
+html.crt-active.crt-mode-mono,
+html.crt-active.crt-mode-mono body {
+  background-color: #0a0a0a !important;
+  color: #d8d8d8 !important;
+}
+
+html.crt-active.crt-mode-mono *:not(img):not(video):not(canvas):not(svg):not(path):not([data-crt-ui]) {
+  color: #d8d8d8 !important;
+  border-color: rgba(200, 200, 200, 0.45) !important;
+  text-shadow: 0 0 var(--crt-glow-px) rgba(255, 255, 255, 0.35) !important;
+}
+
+html.crt-active.crt-mode-mono main:not([data-crt-ui]),
+html.crt-active.crt-mode-mono section:not([data-crt-ui]),
+html.crt-active.crt-mode-mono article:not([data-crt-ui]),
+html.crt-active.crt-mode-mono aside:not([data-crt-ui]),
+html.crt-active.crt-mode-mono header:not([data-crt-ui]),
+html.crt-active.crt-mode-mono nav:not([data-crt-ui]),
+html.crt-active.crt-mode-mono footer:not([data-crt-ui]),
+html.crt-active.crt-mode-mono div:not([data-crt-ui]):not([style*="background-image"]) {
+  background-color: rgba(16, 16, 16, 0.92) !important;
+  background-image: none !important;
+}
+
+html.crt-active.crt-mode-mono input:not([data-crt-ui]),
+html.crt-active.crt-mode-mono textarea:not([data-crt-ui]),
+html.crt-active.crt-mode-mono select:not([data-crt-ui]),
+html.crt-active.crt-mode-mono button:not([data-crt-ui]),
+html.crt-active.crt-mode-mono [role="button"]:not([data-crt-ui]) {
+  background-color: #1c1c1c !important;
+  color: #f2f2f2 !important;
+  border: 1px solid #d8d8d8 !important;
+}
+
+html.crt-active.crt-mode-mono a:not([data-crt-ui]) {
+  background-color: rgba(16, 16, 16, 0.92) !important; /* keeps link banners legible; background-image is left alone so logo links survive */
+  color: #ffffff !important;
+  text-decoration-color: #d8d8d8 !important;
+}
+
+html.crt-active.crt-mode-mono svg:not([data-crt-ui]) {
+  color: #d8d8d8 !important;
+}
+
+/* Site accent colours (SVG fills, pseudo-element underlines/dots) bypass the rules above, so desaturate them per element. A filter on html/body would break position:fixed. */
+html.crt-active.crt-mode-mono svg:not([data-crt-ui]),
+html.crt-active.crt-mode-mono *:not([data-crt-ui])::before,
+html.crt-active.crt-mode-mono *:not([data-crt-ui])::after {
+  filter: grayscale(1);
 }
 
 /* 16-Color EGA Mode */

@@ -85,17 +85,20 @@
           let b = data[i + 2];
           const bayer = BAYER_4X4[y & 3][x & 3];
 
-          if (mode === "green" || mode === "amber") {
+          if (mode === "green" || mode === "amber" || mode === "mono") {
             const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
             const q = Math.max(0, Math.min(1, Math.round((lum + bayer * 0.28 * dAmt) * 5) / 5));
             if (mode === "green") {
               r = 4 + q * 115;
               g = 12 + q * 243;
               b = 6 + q * 135;
-            } else {
+            } else if (mode === "amber") {
               r = 12 + q * 243;
               g = 5 + q * 195;
               b = 2 + q * 72;
+            } else {
+              // Equal channels keep the image strictly neutral gray.
+              r = g = b = 8 + q * 232;
             }
           } else if (mode === "ega") {
             const dr = Math.max(0, Math.min(255, r + bayer * 72 * dAmt));

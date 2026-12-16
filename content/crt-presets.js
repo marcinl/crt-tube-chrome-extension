@@ -85,13 +85,43 @@
         motionFlicker: false
       }
     },
+    mono: {
+      id: "mono",
+      name: "B&W Mono P4",
+      tagline: "Neutral white-phosphor gray on black, 5-level gray dithering",
+      badgeColors: ["#0a0a0a", "#4a4a4a", "#b0b0b0", "#f2f2f2"],
+      fontBody: "'RetroVT323', monospace",
+      fontHeading: "'RetroVT323', monospace",
+      paletteMode: "mono",
+      paletteHex: {
+        bg: "#0a0a0a",
+        surface: "#141414",
+        text: "#d8d8d8",
+        muted: "#8a8a8a",
+        border: "#b0b0b0",
+        accent: "#ffffff"
+      },
+      grilleType: "scanline",
+      defaults: {
+        scanlineStrength: 46,
+        pixelScale: 2,
+        ditherStrength: 75,
+        phosphorGlow: 50,
+        squareCorners: true,
+        pixelFonts: true,
+        ditherImages: true,
+        curvedBezel: false,
+        powerOnAnim: false,
+        motionFlicker: false
+      }
+    },
     ega: {
       id: "ega",
       name: "16-Color EGA (1988)",
       tagline: "True 16-color EGA quantization, chunky pixels & beveled UI",
       badgeColors: ["#0000aa", "#00aaaa", "#ff55ff", "#ffff55"],
       fontBody: "'RetroSilkscreen', monospace",
-      fontHeading: "'RetroPressStart', monospace",
+      fontHeading: "'RetroPressStartCompact', monospace",
       paletteMode: "ega",
       paletteHex: null,
       grilleType: "shadow",
@@ -114,7 +144,7 @@
       tagline: "NTSC chroma bleed, heavy scanlines & retro OSD typography",
       badgeColors: ["#18141c", "#ec4899", "#38bdf8", "#facc15"],
       fontBody: "'RetroVT323', monospace",
-      fontHeading: "'RetroPressStart', monospace",
+      fontHeading: "'RetroPressStartCompact', monospace",
       paletteMode: "vhs",
       paletteHex: null,
       grilleType: "aperture",

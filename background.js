@@ -63,6 +63,20 @@ async function updateBadge(tabId, enabled) {
   }
 }
 
+async function injectEngine(tabId, frameIds) {
+  const target = { tabId, frameIds };
+  await chrome.scripting.insertCSS({ target, files: ["content/retro-base.css"] });
+  await chrome.scripting.executeScript({
+    target,
+    files: [
+      "content/crt-presets.js",
+      "content/image-dither.js",
+      "content/crt-overlay.js",
+      "content/theme-engine.js"
+    ]
+  });
+}
+
 async function applyToTab(tabId, state) {
   const tab = await chrome.tabs.get(tabId).catch(() => null);
   if (!tab || isRestrictedUrl(tab.url)) {
@@ -70,27 +84,18 @@ async function applyToTab(tabId, state) {
   }
 
   try {
-    // Check if engine is already injected in this page
+    // Check which frames (top page and iframes such as paywall offers) already have the engine
     const pingResults = await chrome.scripting.executeScript({
-      target: { tabId },
+      target: { tabId, allFrames: true },
       func: () => Boolean(window.__CRT_ENGINE_LOADED__)
     });
-    const loaded = pingResults?.[0]?.result === true;
+    const loaded = pingResults?.find((r) => r.frameId === 0)?.result === true;
+    const missingFrames = (pingResults || [])
+      .filter((r) => r.result !== true)
+      .map((r) => r.frameId);
 
-    if (!loaded && state.enabled) {
-      await chrome.scripting.insertCSS({
-        target: { tabId },
-        files: ["content/retro-base.css"]
-      });
-      await chrome.scripting.executeScript({
-        target: { tabId },
-        files: [
-          "content/crt-presets.js",
-          "content/image-dither.js",
-          "content/crt-overlay.js",
-          "content/theme-engine.js"
-        ]
-      });
+    if (missingFrames.length && state.enabled) {
+      await injectEngine(tabId, missingFrames);
     }
 
     if (loaded || state.enabled) {
@@ -101,7 +106,7 @@ async function applyToTab(tabId, state) {
       }).catch(async () => {
         // Fallback if message listener wasn't ready right after executeScript
         await chrome.scripting.executeScript({
-          target: { tabId },
+          target: { tabId, allFrames: true },
           func: (s) => {
             if (window.__CRT_THEME_ENGINE__) {
               window.__CRT_THEME_ENGINE__.apply(s.enabled, s.config);
@@ -125,6 +130,25 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo, tab) => {
   if (state && state.enabled) {
     await updateBadge(tabId, true);
     await applyToTab(tabId, state);
+  }
+});
+
+// Iframes (e.g. paywall offers, ads) are often created after the tab finished loading,
+// so theme them as they complete instead of leaving them in the site's own colours.
+chrome.webNavigation.onCompleted.addListener(async (details) => {
+  if (details.frameId === 0 || isRestrictedUrl(details.url)) return;
+  const states = await getAllTabStates();
+  const state = states[details.tabId];
+  if (!state || !state.enabled) return;
+  try {
+    await injectEngine(details.tabId, [details.frameId]);
+    await chrome.scripting.executeScript({
+      target: { tabId: details.tabId, frameIds: [details.frameId] },
+      func: (s) => window.__CRT_THEME_ENGINE__?.apply(s.enabled, s.config),
+      args: [state]
+    });
+  } catch (_) {
+    // Frame may be sandboxed, cross-process restricted or already gone
   }
 });
 
